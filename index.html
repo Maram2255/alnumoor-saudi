@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>النمور السعودية - منظومة متكاملة للمتاجر والمصانع</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E0F7FA 0%, #FFFFFF 100%);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            max-width: 90%;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .btn-primary {
+            background-color: #00CED1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #00B5B5;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-teal-500">النمور السعودية</div>
+            <nav class="flex space-x-6 space-x-reverse">
+                <a href="#home" class="text-gray-700 hover:text-teal-500">الرئيسية</a>
+                <a href="#products" class="text-gray-700 hover:text-teal-500">المنتجات</a>
+                <a href="#orders" class="text-gray-700 hover:text-teal-500">الطلبات</a>
+                <a href="#stores" class="text-gray-700 hover:text-teal-500">المتاجر</a>
+                <a href="#factories" class="text-gray-700 hover:text-teal-500">المصانع</a>
+                <button id="login-btn" class="text-teal-500 hover:text-teal-600">تسجيل الدخول</button>
+                <button id="register-btn" class="text-teal-500 hover:text-teal-600">التسجيل</button>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="bg-gradient-to-r from-teal-400 to-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <img src="https://placehold.co/800x400/teal/white" alt="لوحة تحكم رقمية عصرية لمنصة سعودية تسيطر على عمليات المتاجر والمصانع مع عناصر تركوازية وأبيضة تشير إلى الكفاءة والابتكار في الأعمال" class="mx-auto mb-8 rounded-lg shadow-lg" />
+            <h1 class="text-4xl font-bold text-white mb-4">منظومة النمور السعودية</h1>
+            <p class="text-xl text-gray-700">منصة متكاملة لإدارة المتاجر والمصانع مع روبوت نمران لدعم ذكي</p>
+        </div>
+    </section>
+
+    <section id="products" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-teal-500 text-center mb-8">المنتجات</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="products-list"></div>
+            <button id="add-product-btn" class="btn-primary mt-8" style="display: none;">إضافة منتج</button>
+        </div>
+    </section>
+
+    <section id="orders" class="py-16 bg-white" style="display: none;">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-teal-500 text-center mb-8">الطلبات</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="orders-list"></div>
+        </div>
+    </section>
+
+    <section id="stores" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-teal-500 text-center mb-8">المتاجر</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg card">
+                    <img src="https://placehold.co/300x200/teal/white" alt="واجهة متجر إلكتروني سعودي بسلع متنوعة وتصميم تركوازي يعكس الثقافة المحلية والحداثة" class="w-full mb-4 rounded" />
+                    <h3 class="text-xl font-bold mb-2">متجر الإلكترونيات الرياض</h3>
+                    <p class="text-gray-600">متجر متخصص في الأجهزة الإلكترونية بالرياض.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg card">
+                    <img src="https://placehold.co/300x200/teal/white" alt="محل ملابس سعودي تقليدي مع لمسات حديثة بلوازم تركوازية تشير إلى الأناقة والتقاليد" class="w-full mb-4 rounded" />
+                    <h3 class="text-xl font-bold mb-2">بوتيك الأزياء جدة</h3>
+                    <p class="text-gray-600">بوتيك راقي للأزياء في جدة.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg card">
+                    <img src="https://placehold.co/300x200/teal/white" alt="مطعم سعودي في الدمام بعروض طعام محلية وتصميم أبيض وتركوازي يركز على الضيافة السعودية" class="w-full mb-4 rounded" />
+                    <h3 class="text-xl font-bold mb-2">مطعم الحي القدام</h3>
+                    <p class="text-gray-600">مطعم يقدم المأكولات السعودية الأصيلة.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg card">
+                    <img src="https://placehold.co/300x200/teal/white" alt="مكتبة سعودية في الخبر مليئة بكتب تعليمية وعصرية مع ألوان تركوازية تدل على الثقافة والمعرفة" class="w-full mb-4 rounded" />
+                    <h3 class="text-xl font-bold mb-2">مكتبة الشرق المنور</h3>
+                    <p class="text-gray-600">مكتبة متخصصة في الكتب والمحتويات التعليمية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="factories" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-teal-500 text-center mb-8">المصانع</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="bg-gray-100 p-6 rounded-lg shadow-lg card">
+                    <img src="https://placehold.co/300x200/teal/white" alt="مصنع سيارات سعودي حديث في الجبيل مع آلات إنتاج تركوازية تضيء الابتكار الصناعي" class="w-full mb-4 rounded" />
+                    <h3 class="text-xl font-bold mb-2">مصنع السيارات الجبيل</h3>
+                    <p class="text-gray-600">مصنع متخصص في صناعة السيارات الصديقة للبيئة.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg shadow-lg card">
+                    <img src="https://placehold.co/300x200/teal/white" alt="مصنع غذائي سعودي في المدينة المنورة مع خطوط إنتاج أبيض وتركوازي تركز على الجودة والسلامة" class="w-full mb-4 rounded" />
+                    <h3 class="text-xl font-bold mb-2">مصنع الأغذية المدينة</h3>
+                    <p class="text-gray-600">مصنع ينتج المواد الغذائية عالية الجودة.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg shadow-lg card">
+                    <img src="https://placehold.co/300x200/teal/white" alt="مصنع ملابس سعودي في مكة المكرمة مع آلات خياطة تركوازية تدل على الإنتاج السريع والحديث" class="w-full mb-4 rounded" />
+                    <h3 class="text-xl font-bold mb-2">مصنع الملابس مكة</h3>
+                    <p class="text-gray-600">مصنع متخصص في صناعة الملابس الرياضية.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg shadow-lg card">
+                    <img src="https://placehold.co/300x200/teal/white" alt="مصنع كيميائي سعودي في الرياض مع مختبرات أبيض وتركوازي تركز على البحث والتطوير" class="w-full mb-4 rounded" />
+                    <h3 class="text-xl font-bold mb-2">مصنع الكيماويات الرياض</h3>
+                    <p class="text-gray-600">مصنع ينتج المواد الكيميائية الآمنة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- روبوت نمران الدردشة -->
+    <div id="chatbot" class="fixed bottom-5 right-5 z-50">
+        <button id="chat-toggle" class="bg-teal-500 text-white p-4 rounded-full shadow-lg">دردش مع نمران</button>
+        <div id="chat-window" class="bg-white border shadow-lg rounded-lg p-4 w-80 h-96 hidden flex flex-col">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-teal-500 font-bold">نمران المساعد</h3>
+                <button id="close-chat">×</button>
+            </div>
+            <div id="chat-messages" class="flex-1 overflow-y-auto space-y-2"></div>
+            <div class="flex mt-4">
+                <input id="chat-input" class="flex-1 border rounded-l p-2" placeholder="اكتب رسالتك..." />
+                <button id="send-msg" class="bg-teal-500 text-white px-4 rounded-r">أرسل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- النوافذ المنبثقة -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <button id="close-login" class="float-right text-gray-500">×</button>
+            <h3 class="text-xl font-bold mb-4">تسجيل الدخول</h3>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label class="block text-gray-700">البريد الإلكتروني</label>
+                    <input type="email" id="login-email" class="w-full border rounded p-2" required />
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700">كلمة المرور</label>
+                    <input type="password" id="login-password" class="w-full border rounded p-2" required />
+                </div>
+                <button type="submit" class="btn-primary w-full">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <button id="close-register" class="float-right text-gray-500">×</button>
+            <h3 class="text-xl font-bold mb-4">التسجيل</h3>
+            <form id="register-form">
+                <div class="mb-4">
+                    <label class="block text-gray-700">الاسم</label>
+                    <input type="text" id="register-name" class="w-full border rounded p-2" required />
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700">البريد الإلكتروني</label>
+                    <input type="email" id="register-email" class="w-full border rounded p-2" required />
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700">كلمة المرور</label>
+                    <input type="password" id="register-password" class="w-full border rounded p-2" required />
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700">نوع الحساب</label>
+                    <select id="register-role" class="w-full border rounded p-2" required>
+                        <option value="customer">عميل</option>
+                        <option value="store">متجر</option>
+                        <option value="factory">مصنع</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary w-full">تسجيل</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white text-center py-8">
+        <p>© 2023 النمور السعودية. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // البيانات النموذجية
+        const sampleProducts = [
+            { id: 1, name: "منتج 1", description: "وصف المنتج 1", price: 100, stock: 10 },
+            { id: 2, name: "منتج 2", description: "وصف المنتج 2", price: 150, stock: 5 },
+        ];
+        const sampleOrders = [
+            { id: 1, customer: "اخترف بن زغبي", total: 250, status: "قريبة" },
+        ];
+
+        let currentUser  = null;
+
+        // تحميل البيانات من localStorage
+        function loadData() {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const products = JSON.parse(localStorage.getItem('products')) || sampleProducts;
+            const orders = JSON.parse(localStorage.getItem('orders')) || sampleOrders;
+            displayProducts(products);
+            displayOrders(orders);
+        }
+
+        // عرض المنتجات
+        function displayProducts(products) {
+            const list = document.getElementById('products-list');
+            list.innerHTML = '';
+            products.forEach(product => {
+                const item = document.createElement('div');
+                item.className = 'bg-white p-6 rounded-lg shadow-lg card';
+                item.innerHTML = `
+                    <img src="https://placehold.co/300x200/teal/white" alt="صورة منتج ${product.name} مع تفاصيل تصميم سعودي جذاب" class="w-full mb-4 rounded" />
+                    <h3 class="text-xl font-bold">${product.name}</h3>
+                    <p class="text-gray-600">${product.description}</p>
+                    <p class="text-teal-500 font-bold">${product.price} ريال</p>
+                    <div class="mt-4">
+                        <button onclick="addToOrder(${product.id})" class="btn-primary">اضف للطلب</button>
+                        ${currentUser ?.role === 'store' || currentUser ?.role === 'factory' ? `<button onclick="editProduct(${product.id})" class="btn-primary ml-2">تعديل</button>` : ''}
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // عرض الطلبات
+        function displayOrders(orders) {
+            const list = document.getElementById('orders-list');
+            list.innerHTML = '';
+            orders.forEach(order => {
+                const item = document.createElement('div');
+                item.className = 'bg-white p-6 rounded-lg shadow-lg';
+                item.innerHTML = `
+                    <h3 class="text-xl font-bold">طلب ${order.customer}</h3>
+                    <p>المجموع: ${order.total} ريال</p>
+                    <p class="text-teal-500">الحالة: ${order.status}</p>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // تسجيل دخول
+        document.getElementById('login-btn').addEventListener('click', () => {
+            document.getElementById('login-modal').style.display = 'block';
+        });
+        document.getElementById('close-login').addEventListener('click', () => {
+            document.getElementById('login-modal').style.display = 'none';
+        });
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser  = user;
+                document.getElementById('login-modal').style.display = 'none';
+                updateUI();
+                alert('تم تسجيل الدخول بنجاح');
+            } else {
+                alert('بيانات غير صحيحة');
+            }
+        });
+
+        // تسجيل مستخدم جديد
+        document.getElementById('register-btn').addEventListener('click', () => {
+            document.getElementById('register-modal').style.display = 'block';
+        });
+        document.getElementById('close-register').addEventListener('click', () => {
+            document.getElementById('register-modal').style.display = 'none';
+        });
+        document.getElementById('register-form').addEventListener('submit', (e)
